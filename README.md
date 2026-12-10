@@ -28,7 +28,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [08](experiments/08_heated_md) | How does sc-Ag collapse at 300 K, free or on AgI? | In ~1-2 ps, by shuffles; AgI contact barely slows it |
 | [09](experiments/09_phonons) | Which motions make sc-Ag unstable? | Short-wave shuffles (0.08 ps), far stronger than the long-wave shear |
 | [10](experiments/10_strain) | Can strain stabilise sc-Ag? | No: compression worsens it; +15% tension would be needed |
-| [11](experiments/11_iodine) | Can iodine in the cube centres hold it? | Only at >=1/2 filling, which makes the lattice 30% too big |
+| [11](experiments/11_iodine) | Can I, O or C in the cube centres hold it? | Only at >=1/2 filling, which swells and distorts the lattice |
 | [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
@@ -42,14 +42,14 @@ fcc and beta-AgI look-alikes (05, 06). It is ~2 deg off square: a uniform, slowl
 shear that sc-Ag in our model does not show: at 300 K it collapses within picoseconds,
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
-not an instability. What stabilises it is the open question: not strain (10), not iodine
+not an instability. What stabilises it is the open question: not strain (10), not I, O or C
 in the cube centres (11), not beam charging or hot electrons (12, DFT).
 
 ## Next steps
 
-1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), interstitial
-   iodine (11), charging and hot electrons (12). Open: other impurities (O, C), or that
-   the lattice is not pure Ag at all.
+1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), I, O or C at
+   cube centres (11), charging and hot electrons (12). Open: that the lattice is not
+   sc-Ag at all: search for another phase with a near-square 0.276-0.279 nm lattice.
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
    (12 already shows DFT and MACE agree on the M shuffle).
 3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?

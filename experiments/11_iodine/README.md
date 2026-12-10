@@ -1,9 +1,9 @@
-# 11 Interstitial iodine
+# 11 Interstitial atoms (I, O, C)
 
 **Question:** AgI breaks down by losing iodine. Could iodine left at the centres of the
 sc cubes (the large empty hole in sc) prop the silver apart and stop the collapse?
 
-    CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION    # 0, 0.125, 0.25, 0.5, 1
+    CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION [ELEMENT]   # default I
 
 4 x 4 x 4 sc Ag (64 atoms), iodine on a random FRACTION of the 64 cube centres
 (1 = CsCl-type AgI). Best uniform lattice constant on ideal sites, then 5 ps at 300 K
@@ -25,3 +25,26 @@ with a free cell, as in experiment 08. Ag-Ag cutoff scales with the lattice (1.2
 - The spacing rules it out regardless. Iodine in cube centres is far too big: even 1/8
   expands the lattice 8-13%, while the video spacing (2.76-2.79 A) allows ~1%. Only a trace
   would fit, and a trace does nothing.
+
+## Oxygen and carbon
+
+Iodine is too big. Oxygen and carbon (TEM contamination is mostly carbon) are small
+enough to fit: the question is then only whether they stop the collapse. Same runs,
+8 in parallel with `OMP_NUM_THREADS=2` each.
+
+| fraction | 1/16 | 1/8 | 1/4 | 1/2 |
+|---|---|---|---|---|
+| C: start a (A) | 2.775 | 2.780 | 2.793 | 2.823 |
+| C: a / Ag CN after 5 ps | 2.72 / 11.4 | 2.73 / 10.6 | 2.81 / 9.2 | 3.01 / 7.1 |
+| O: start a (A) | 2.787 | 2.803 | 2.828 | 2.864 |
+| O: a / Ag CN after 5 ps | 2.72 / 11.4 | 2.77 / 10.8 | 2.80 / 9.2 | 3.01 / 7.0 |
+
+**Findings (MACE, one random placement each):**
+
+- Spacing is no longer the problem: carbon up to 1/4 and oxygen at 1/16 start inside or
+  at the edge of the video's 2.76-2.79 A.
+- But up to 1/4 the silver still collapses within ~1 ps (CN 8-9 by 0.5 ps), as with iodine.
+- At 1/2, CN holds near 7 for all three elements, but the cell swells (to 3.0 A for O and C)
+  and the angles move 5-12 deg off 90. That is a different, distorted compound, not
+  sc-Ag with a 2 deg shear.
+- So no cube-centre filler, of any size, keeps sc-Ag sc at a spacing the video allows.
