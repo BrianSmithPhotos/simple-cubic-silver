@@ -7,9 +7,9 @@ Where is the sc lattice in each video, and how do its boundaries move?
 A ~5 nm window slides over the frame; its power spectrum is averaged over 5 s of video
 (50 frames) so that only persistent lattices remain. Each window is called:
 
-- **sc** (red): two spots at 0.265-0.290 nm, 80-90 deg apart. Ag2O (111) is in the same
+- **sc** (red): two spots at 0.265-0.290 nm, 80-90 deg apart. Ag<sub>2</sub>O (111) is in the same
   band, but its pairs sit near 70 deg (green).
-- **0.236 band** (blue): fcc Ag (111), but also Ag2O (200) and gamma-AgI (220), so not
+- **0.236 band** (blue): fcc Ag (111), but also Ag<sub>2</sub>O (200) and gamma-AgI (220), so not
   assigned to one phase.
 
 Threshold: score 20 x the ring median; clean vacuum stays below 7. Windows touching
@@ -22,13 +22,13 @@ Maps go to `results/14_boundary/`. Video times below are video seconds; real tim
   particle's surface. Its pair is 0.270-0.276 nm at 87.5-87.7 deg: the same ~2 deg
   off-square as S2 (88.2), in a separate particle. The cap shrinks as the fcc region
   grows into it from inside the particle, and is gone by ~35 s (70 s real).
-- **S2 (AgI -> sc-Ag -> Ag2O).** A small sc domain at 20-95 s; then two sc seeds grow
+- **S2 (AgI -> sc-Ag -> Ag<sub>2</sub>O).** A small sc domain at 20-95 s; then two sc seeds grow
   and merge into one ~8 nm domain (115-135 s). It is then replaced by a 0.236 nm phase:
   the upper half within one 5 s block, then a fairly straight boundary moving slowly.
 - The product phase also carries the 0.337 and 0.381 nm spots that 05 could not
   explain (at the same angles, 128.8 and 151.7 deg). So they belong to the product,
-  not to the sc lattice. 0.337 nm is Ag2O (110) (0.3349) within 1%, matching the
-  paper's oxidation; the spot angles suggest several Ag2O grains, not one.
+  not to the sc lattice. 0.337 nm is Ag<sub>2</sub>O (110) (0.3349) within 1%, matching the
+  paper's oxidation; the spot angles suggest several Ag<sub>2</sub>O grains, not one.
 - **The boundaries move at ~0.1 nm/s** (nm per 10 s of real time). A mechanical
   instability would sweep at about the speed of sound, ~3 km/s: some 10^13 times
   faster. So the sc lattice is not being undone by its own instability. Its loss is
@@ -38,4 +38,4 @@ Maps go to `results/14_boundary/`. Video times below are video seconds; real tim
   cannot be analysed from the published file.
 
 Limits: maps are only as sharp as the window (~5 nm) and the 5 s block; drift within
-a block blurs them; the 0.236 band cannot tell fcc Ag from Ag2O by spacing alone.
+a block blurs them; the 0.236 band cannot tell fcc Ag from Ag<sub>2</sub>O by spacing alone.

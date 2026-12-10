@@ -149,7 +149,7 @@ def video_s2():
     t = 2 * (d[:, 0] + 2.5)  # block centre, real seconds
     fig, ax = plt.subplots(figsize=(5.5, 3.0))
     for col, label, colour in ((1, "square 0.276 nm pair (sc)", BLUE),
-                               (2, "0.27 nm pair at 70 deg (Ag2O-like)", AQUA),
+                               (2, "0.27 nm pair at 70 deg (Ag$_2$O-like)", AQUA),
                                (3, "0.236 nm band (product)", ORANGE)):
         ax.plot(t, d[:, col], color=colour, label=label)
     ax.set(xlabel="real time (s)", ylabel="windows of each kind",

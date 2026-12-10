@@ -8,10 +8,10 @@ Numbers in brackets are experiment folders. Figures are made by
 ## In one paragraph
 
 The videos do show a square lattice with the sc-Ag spacing (0.276-0.279 nm), and no
-known Ag, Ag2O or AgI phase makes that pattern. But sc silver, on its own or with every
+known Ag, Ag<sub>2</sub>O or AgI phase makes that pattern. But sc silver, on its own or with every
 helper we tried, falls apart in about a picosecond at room temperature. In the videos
 the same lattice lasts a minute or more and its boundaries creep at ~0.1 nm/s. Those
-two facts differ by about 10^14 in time. Something we have not modelled is holding
+two facts differ by about 10<sup>14</sup> in time. Something we have not modelled is holding
 the lattice up.
 
 ![Lifetimes, simulation against video](figures/timescales.png)
@@ -22,7 +22,7 @@ the lattice up.
   apart: sc-Ag (a = 0.277 nm) seen down a cube axis, sheared ~2 deg (05, 07).
 - fcc Ag has no reflection in this range. Faulted or stepped fcc can fake a square
   pattern, but 5% too large (0.289 nm) (06).
-- A search of Ag (fcc, hcp), Ag2O and the alpha, beta and gamma forms of AgI finds no
+- A search of Ag (fcc, hcp), Ag<sub>2</sub>O and the alpha, beta and gamma forms of AgI finds no
   other pair at that spacing and angle. The closest, beta-AgI, is 0.273 nm at 86.7 deg (13).
 
 ## 2. sc silver is unstable, fast
@@ -65,13 +65,13 @@ the video's band (yellow), and those collapse in MD.*
 ## 4. What the videos show over time
 
 Window-by-window Fourier analysis of the videos sorts each 5 nm patch as sc, as an
-Ag2O-like lattice, or as the later product (14). No frames are reproduced here.
+Ag<sub>2</sub>O-like lattice, or as the later product (14). No frames are reproduced here.
 
 ![Video S2 over time](figures/video_s2.png)
 
 - In S2, sc appears as small patches, then grows from two seeds into one domain
   (~230-290 s real time), then gives way to the product with 0.236, 0.337 and 0.381 nm
-  spots; 0.337 nm is Ag2O (110) within 1%. Half the domain converts within one 10 s
+  spots; 0.337 nm is Ag<sub>2</sub>O (110) within 1%. Half the domain converts within one 10 s
   block, then a fairly straight boundary moves on slowly.
 - In S1 a 3-5 nm sc cap sits on an fcc particle, ~2 deg off square as in S2. The fcc
   grows into it from inside the particle, and it is gone by ~70 s.
