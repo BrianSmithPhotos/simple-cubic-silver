@@ -9,10 +9,13 @@ breaks down gamma-AgI. This repo tests that claim with cheap simulations.
     experiments/NN_name/   one question each: scripts + README (question, how to run, findings)
     src/silver/            shared code: calculator choice, paths, HRTEM simulation, 3D viewer
     julia/                 Julia environment for the DFT runs (DFTK.jl)
+    writeup/               summary of all experiments, with figures (writeup/figures.py)
     results/               generated output, gitignored, one folder per experiment
     references/            paper's Supporting Information, gitignored, download it yourself
 
 Run everything from the repo root with `uv run experiments/...`.
+
+A plain-language summary with figures is in [writeup/](writeup).
 
 ## Experiments
 
