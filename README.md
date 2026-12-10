@@ -29,6 +29,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [09](experiments/09_phonons) | Which motions make sc-Ag unstable? | Short-wave shuffles (0.08 ps), far stronger than the long-wave shear |
 | [10](experiments/10_strain) | Can strain stabilise sc-Ag? | No: compression worsens it; +15% tension would be needed |
 | [11](experiments/11_iodine) | Can iodine in the cube centres hold it? | Only at >=1/2 filling, which makes the lattice 30% too big |
+| [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -42,13 +43,15 @@ shear that sc-Ag in our model does not show: at 300 K it collapses within picose
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
 not an instability. What stabilises it is the open question: not strain (10), not iodine
-in the cube centres (11).
+in the cube centres (11), not beam charging or hot electrons (12, DFT).
 
 ## Next steps
 
-1. What could lift the M-point shuffle by >8 meV? Not strain (10) or interstitial iodine (11).
-   Next: DFT (DFTK) of beam charging / hot electrons on the M shuffle (2-atom cell).
-2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature.
+1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), interstitial
+   iodine (11), charging and hot electrons (12). Open: other impurities (O, C), or that
+   the lattice is not pure Ag at all.
+2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
+   (12 already shows DFT and MACE agree on the M shuffle).
 3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
 4. Identify the remaining video spots (0.3388 and 0.3852 nm) and the separate 0.2669 nm spot.
 5. Repeat the video analysis on Video S3 (110 K), a separate recording.
