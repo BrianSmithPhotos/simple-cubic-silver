@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# generated
+*.traj
+*.xyz
+*.html
+.DS_Store
+
+# ACS Supporting Information: copyrighted, download via doi 10.1021/acs.nanolett.6c03635
+references/
