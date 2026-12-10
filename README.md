@@ -32,6 +32,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
 | [13](experiments/13_lookalikes) | Could another known phase make the square pattern? | No: none of Ag, Ag2O or AgI gives the 0.276-0.279 nm pair |
 | [14](experiments/14_boundary) | How do sc regions grow and vanish in the videos? | Boundaries crawl at ~0.1 nm/s: it is locally stable, lost to slow chemistry |
+| [15](experiments/15_cap) | Does an fcc particle hold an sc cap, as in Video S1? | No: the cap collapses in 0.2-0.4 ps, same as a free island |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -46,7 +47,7 @@ free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), 
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
 not an instability. What stabilises it is the open question: not strain (10), not I, O or C
 in the cube centres (11), not beam charging or hot electrons (12, DFT), and no known
-Ag, Ag2O or AgI phase fakes the pattern (13). In the videos its boundaries crawl at
+Ag, Ag2O or AgI phase fakes the pattern (13), and an fcc substrate does not hold an sc cap (15). In the videos its boundaries crawl at
 ~0.1 nm/s (14): it is locally stable and lost to slow chemistry, not to an instability.
 
 ## Next steps
