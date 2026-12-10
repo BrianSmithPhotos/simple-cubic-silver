@@ -25,6 +25,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [05](experiments/05_video_analysis) | Do the paper's videos show the sc spacings? | Spacing matches sc, not fcc or beta-AgI; lattice ~2 deg off square, not drift |
 | [06](experiments/06_fcc_impostor) | Can fcc Ag fake the sc pattern? | Yes, via odd layers or steps, but 5% larger (0.289 nm) |
 | [07](experiments/07_trigonal_shear) | Is the 2 deg distortion a shear of sc-Ag? | The angle fits; sc is unstable to it; free sc collapses another way |
+| [08](experiments/08_heated_md) | How does free sc-Ag collapse at 300 K? | In ~1-2 ps, by shuffles, not a uniform shear |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -34,12 +35,13 @@ MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
 Bulk sc-Ag is unstable (01, 02, 07), and simple AgI contact did not stabilise it (03).
 But the paper's own video shows a lattice whose spacing matches sc-Ag and rules out the
 fcc and beta-AgI look-alikes (05, 06). It is ~2 deg off square: a uniform, slowly growing
-shear that free sc-Ag in our model does not show (07).
+shear that free sc-Ag in our model does not show, cold or at 300 K, where it collapses
+within picoseconds (07, 08).
 
 ## Next steps
 
-1. Heated MD (MACE, room temperature) of sc-Ag free and on gamma-AgI: which collapse
-   route does temperature favour, and does AgI contact force a uniform shear?
+1. Heated MD of sc-Ag on gamma-AgI (08 did the free block): does AgI contact slow the
+   collapse or force a uniform shear?
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature.
 3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
 4. Identify the remaining video spots (0.3388 and 0.3852 nm) and the separate 0.2669 nm spot.
