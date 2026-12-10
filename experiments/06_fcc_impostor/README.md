@@ -21,3 +21,6 @@ opposite sign, so equal numbers cancel. An odd count, or a step, leaves one laye
 So fcc Ag can show a square lattice that looks like sc-Ag. The sc-Ag pattern (0.275 nm
 spots, with weaker 0.194 nm spots at 45 degrees) and the impostor's (0.289 nm, with
 0.204 nm at 45 degrees) have the same geometry. They differ only in scale, by 5%.
+
+Experiment 05 measures the video spot against gamma-AgI in the same frame: 0.849 vs
+0.845 (sc) and 0.889 (this impostor), which rules the impostor out.

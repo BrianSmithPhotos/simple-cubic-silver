@@ -13,6 +13,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import maximum_filter
 
 from silver.paths import REFERENCES, results_dir
 
@@ -39,35 +40,59 @@ def scale_bar_nm_per_px(frame: np.ndarray, bar_nm: float = 5.0) -> float:
     return bar_nm / longest
 
 
-def spots(frame: np.ndarray, px: float, n: int = 6) -> list[tuple[float, float, float]]:
-    """Strongest FFT spots in the d ring: (d nm, angle deg, power / median background)."""
+def spots(frame: np.ndarray, px: float, n: int = 6, pad: int = 8) -> list[tuple[float, float, float]]:
+    """Strongest FFT spots in the d ring: (d nm, angle deg, power / median background).
+
+    The windowed crop is zero-padded `pad` times before the FFT. Padding adds no
+    information, but it samples the spectrum more finely, so a spot's peak can be
+    located to a fraction of one native FFT pixel (~2% in d at 0.28 nm)."""
     crop = frame[CROP]
     size = crop.shape[0]
     crop = (crop - crop.mean()) * np.outer(np.hanning(size), np.hanning(size))  # stops edge leakage
-    power = np.abs(np.fft.fftshift(np.fft.fft2(crop))) ** 2
-    f = np.fft.fftshift(np.fft.fftfreq(size, px))
+    nfft = size * pad
+    power = np.abs(np.fft.fftshift(np.fft.fft2(crop, s=(nfft, nfft)))) ** 2
+    f = np.fft.fftshift(np.fft.fftfreq(nfft, px))
     ky, kx = np.meshgrid(f, f, indexing="ij")
     k = np.hypot(kx, ky)
     ring = (k > 1 / D_RANGE[1]) & (k < 1 / D_RANGE[0])
     background = np.median(power[ring])
     power[~ring] = 0
+    # A spot is a local maximum over about one native FFT pixel in every direction.
+    peaks = (power == maximum_filter(power, size=2 * pad + 1)) & (power > 0)
     found: list[tuple[float, float, float]] = []
-    for i in np.argsort(power, axis=None)[::-1][:400]:
+    for i in sorted(np.flatnonzero(peaks), key=lambda i: -power.flat[i]):
         ki, ang = k.flat[i], np.degrees(np.arctan2(ky.flat[i], kx.flat[i])) % 180
-        # skip neighbouring pixels of a spot already found (a window spreads each spot)
-        if any(abs(1 / ki - d) < 0.02 and abs(ang - a) < 8 for d, a, _ in found):
-            continue
+        if any(abs(ang - a) < 1 and abs(1 / ki - d) < 0.005 for d, a, _ in found):
+            continue  # the Friedel mate (-k) of a spot already found
         found.append((1 / ki, ang, power.flat[i] / background))
-    return found[:n]
+        if len(found) == n:
+            break
+    return found
+
+
+# Predicted ratios d(0.28 nm spot) / d(gamma-AgI 200). Both spots are in the same
+# frame, so the scale-bar calibration cancels.
+AGI_200 = 0.32498  # nm, a = 6.4995 A
+PREDICTED = {"sc-Ag (100), a=2.745": 0.2745 / AGI_200, "fcc-Ag (110) impostor": 0.28892 / AGI_200}
+
+
+def strongest(found, lo: float, hi: float):
+    """Strongest spot with lo < d < hi, or None."""
+    return next((s for s in found if lo < s[0] < hi), None)
 
 
 def main(times: list[float]):
+    print("predicted ratio: " + ", ".join(f"{k} {v:.3f}" for k, v in PREDICTED.items()))
     for t in times:
         frame = extract(t)
         px = scale_bar_nm_per_px(frame)
+        found = spots(frame, px, n=12)
+        ref, sq = strongest(found, 0.31, 0.34), strongest(found, 0.265, 0.30)
         print(f"video {t:g} s (real {2 * t:g} s), {px:.4f} nm/px:")
-        for d, ang, snr in spots(frame, px):
-            print(f"   d = {d:.3f} nm  angle {ang:5.1f} deg  {snr:7.1f}x background")
+        for d, ang, snr in found[:6]:
+            print(f"   d = {d:.4f} nm  angle {ang:5.1f} deg  {snr:7.1f}x background")
+        if ref and sq:
+            print(f"   ratio {sq[0]:.4f} / {ref[0]:.4f} = {sq[0] / ref[0]:.3f}")
 
 
 if __name__ == "__main__":
