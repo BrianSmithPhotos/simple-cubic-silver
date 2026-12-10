@@ -31,6 +31,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [11](experiments/11_iodine) | Can I, O or C in the cube centres hold it? | Only at >=1/2 filling, which swells and distorts the lattice |
 | [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
 | [13](experiments/13_lookalikes) | Could another known phase make the square pattern? | No: none of Ag, Ag2O or AgI gives the 0.276-0.279 nm pair |
+| [14](experiments/14_boundary) | How do sc regions grow and vanish in the videos? | Boundaries crawl at ~0.1 nm/s: it is locally stable, lost to slow chemistry |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -44,7 +45,9 @@ shear that sc-Ag in our model does not show: at 300 K it collapses within picose
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
 not an instability. What stabilises it is the open question: not strain (10), not I, O or C
-in the cube centres (11), not beam charging or hot electrons (12, DFT).
+in the cube centres (11), not beam charging or hot electrons (12, DFT), and no known
+Ag, Ag2O or AgI phase fakes the pattern (13). In the videos its boundaries crawl at
+~0.1 nm/s (14): it is locally stable and lost to slow chemistry, not to an instability.
 
 ## Next steps
 
@@ -54,5 +57,6 @@ in the cube centres (11), not beam charging or hot electrons (12, DFT).
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
    (12 already shows DFT and MACE agree on the M shuffle).
 3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
-4. Identify the remaining video spots (0.3388 and 0.3852 nm) and the separate 0.2669 nm spot.
-5. Repeat the video analysis on Video S3 (110 K), a separate recording.
+4. The 0.3388 and 0.3852 nm spots belong to the Ag2O-like product (14); pin down its
+   grains; the separate 0.2669 nm spot is still unexplained. Video S3 has no
+   resolvable lattice (14).
