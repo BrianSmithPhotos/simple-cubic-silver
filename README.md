@@ -23,6 +23,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [03](experiments/03_agi_interface) | Does contact with gamma-AgI hold sc-Ag in place? | Not in a simple (001) sandwich |
 | [04](experiments/04_hrtem_simulation) | What would sc-Ag and fcc-Ag look like in HRTEM? | sc: 0.275 nm square; fcc [001]: 0.204 nm |
 | [05](experiments/05_video_analysis) | Do the paper's videos show the sc spacings? | A 0.28 nm square lattice, yes; 0.20 nm unresolved |
+| [06](experiments/06_fcc_impostor) | Can fcc Ag fake the sc pattern? | Yes, via odd layers or steps, but 5% larger (0.289 nm) |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
