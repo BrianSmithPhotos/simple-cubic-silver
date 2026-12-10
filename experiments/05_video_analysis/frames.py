@@ -40,12 +40,12 @@ def scale_bar_nm_per_px(frame: np.ndarray, bar_nm: float = 5.0) -> float:
     return bar_nm / longest
 
 
-def spots(frame: np.ndarray, px: float, n: int = 6, pad: int = 8) -> list[tuple[float, float, float]]:
-    """Strongest FFT spots in the d ring: (d nm, angle deg, power / median background).
+def spectrum(frame: np.ndarray, px: float, pad: int = 8):
+    """Windowed, zero-padded power spectrum of the crop -> (power, k, angle deg).
 
-    The windowed crop is zero-padded `pad` times before the FFT. Padding adds no
-    information, but it samples the spectrum more finely, so a spot's peak can be
-    located to a fraction of one native FFT pixel (~2% in d at 0.28 nm)."""
+    Padding adds no information, but it samples the spectrum more finely, so a
+    spot's peak can be located to a fraction of one native FFT pixel (~2% in d
+    at 0.28 nm)."""
     crop = frame[CROP]
     size = crop.shape[0]
     crop = (crop - crop.mean()) * np.outer(np.hanning(size), np.hanning(size))  # stops edge leakage
@@ -53,21 +53,30 @@ def spots(frame: np.ndarray, px: float, n: int = 6, pad: int = 8) -> list[tuple[
     power = np.abs(np.fft.fftshift(np.fft.fft2(crop, s=(nfft, nfft)))) ** 2
     f = np.fft.fftshift(np.fft.fftfreq(nfft, px))
     ky, kx = np.meshgrid(f, f, indexing="ij")
-    k = np.hypot(kx, ky)
+    return power, np.hypot(kx, ky), np.degrees(np.arctan2(ky, kx)) % 180
+
+
+def peaks(power: np.ndarray, k: np.ndarray, angle: np.ndarray, n: int = 6, pad: int = 8):
+    """Strongest spots in the d ring: [(d nm, angle deg, power / median background)]."""
     ring = (k > 1 / D_RANGE[1]) & (k < 1 / D_RANGE[0])
     background = np.median(power[ring])
-    power[~ring] = 0
+    power = np.where(ring, power, 0)
     # A spot is a local maximum over about one native FFT pixel in every direction.
-    peaks = (power == maximum_filter(power, size=2 * pad + 1)) & (power > 0)
+    is_peak = (power == maximum_filter(power, size=2 * pad + 1)) & (power > 0)
     found: list[tuple[float, float, float]] = []
-    for i in sorted(np.flatnonzero(peaks), key=lambda i: -power.flat[i]):
-        ki, ang = k.flat[i], np.degrees(np.arctan2(ky.flat[i], kx.flat[i])) % 180
-        if any(abs(ang - a) < 1 and abs(1 / ki - d) < 0.005 for d, a, _ in found):
+    for i in sorted(np.flatnonzero(is_peak), key=lambda i: -power.flat[i]):
+        d, ang = 1 / k.flat[i], angle.flat[i]
+        if any(abs(ang - a) < 1 and abs(d - d2) < 0.005 for d2, a, _ in found):
             continue  # the Friedel mate (-k) of a spot already found
-        found.append((1 / ki, ang, power.flat[i] / background))
+        found.append((d, ang, power.flat[i] / background))
         if len(found) == n:
             break
     return found
+
+
+def spots(frame: np.ndarray, px: float, n: int = 6):
+    """Strongest spots of one frame."""
+    return peaks(*spectrum(frame, px), n=n)
 
 
 # Predicted ratios d(0.28 nm spot) / d(gamma-AgI 200). Both spots are in the same
