@@ -3,7 +3,7 @@
 **Question:** AgI breaks down by losing iodine. Could iodine left at the centres of the
 sc cubes (the large empty hole in sc) prop the silver apart and stop the collapse?
 
-    CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION [ELEMENT]   # default I
+    CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION [ELEMENT] [SITE]   # default I centre
 
 4 x 4 x 4 sc Ag (64 atoms), iodine on a random FRACTION of the 64 cube centres
 (1 = CsCl-type AgI). Best uniform lattice constant on ideal sites, then 5 ps at 300 K
@@ -48,3 +48,22 @@ enough to fit: the question is then only whether they stop the collapse. Same ru
   and the angles move 5-12 deg off 90. That is a different, distorted compound, not
   sc-Ag with a 2 deg shear.
 - So no cube-centre filler, of any size, keeps sc-Ag sc at a spacing the video allows.
+
+## Face centres
+
+`interstitial.py FRACTION ELEMENT face` puts the atoms on the 192 face centres instead,
+1.96 A from 4 Ag: about an Ag-O bond, so the natural site for oxygen.
+
+| faces filled | 1/64 | 1/32 | 1/16 | 1/4 |
+|---|---|---|---|---|
+| O: start a (A) | 2.820 | 2.864 | 2.946 | 3.174 |
+| O: a / Ag CN after 5 ps | 2.70 / 11.6 | 2.79 / 11.5 | 2.85 / 10.8 | 3.13 / 8.7 |
+| C: start a (A) | - | 2.840 | 2.903 | 3.069 |
+| C: a / Ag CN after 5 ps | - | 2.71 / 11.9 | 2.79 / 10.3 | 3.22 / 7.7 |
+
+- Face sites swell the lattice far more than cube centres: even 3 O in 64 Ag is 1% past
+  the video's 2.79 A.
+- Up to 1/16 the silver collapses within 0.5 ps (CN ~9), like every other case.
+- At 1/4, CN stays 7.5-8.7 but the cell is 3.1-3.2 A and 10-20 deg off square: a distorted
+  compound again, not sc-Ag.
+- So no filler on cube centres or faces keeps sc-Ag sc at the video's spacing.

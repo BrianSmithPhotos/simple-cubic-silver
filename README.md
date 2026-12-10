@@ -28,7 +28,7 @@ Run everything from the repo root with `uv run experiments/...`.
 | [08](experiments/08_heated_md) | How does sc-Ag collapse at 300 K, free or on AgI? | In ~1-2 ps, by shuffles; AgI contact barely slows it |
 | [09](experiments/09_phonons) | Which motions make sc-Ag unstable? | Short-wave shuffles (0.08 ps), far stronger than the long-wave shear |
 | [10](experiments/10_strain) | Can strain stabilise sc-Ag? | No: compression worsens it; +15% tension would be needed |
-| [11](experiments/11_iodine) | Can I, O or C in the cube centres hold it? | Only at >=1/2 filling, which swells and distorts the lattice |
+| [11](experiments/11_iodine) | Can I, O or C in the cube centres or faces hold it? | Only at high filling, which swells and distorts the lattice |
 | [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
 | [13](experiments/13_lookalikes) | Could another known phase make the square pattern? | No: none of Ag, Ag2O or AgI gives the 0.276-0.279 nm pair |
 | [14](experiments/14_boundary) | How do sc regions grow and vanish in the videos? | Boundaries crawl at ~0.1 nm/s: it is locally stable, lost to slow chemistry |
@@ -46,14 +46,14 @@ shear that sc-Ag in our model does not show: at 300 K it collapses within picose
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
 not an instability. What stabilises it is the open question: not strain (10), not I, O or C
-in the cube centres (11), not beam charging or hot electrons (12, DFT), and no known
+in the cube centres or faces (11), not beam charging or hot electrons (12, DFT), and no known
 Ag, Ag2O or AgI phase fakes the pattern (13), and an fcc substrate does not hold an sc cap (15). In the videos its boundaries crawl at
 ~0.1 nm/s (14): it is locally stable and lost to slow chemistry, not to an instability.
 
 ## Next steps
 
 1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), I, O or C at
-   cube centres (11), charging and hot electrons (12). Known Ag, Ag2O and AgI
+   cube centres or faces (11), charging and hot electrons (12). Known Ag, Ag2O and AgI
    phases cannot fake the pattern (13). Open: AgO, moire with AgI, or a real stabiliser not yet tried.
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
    (12 already shows DFT and MACE agree on the M shuffle).

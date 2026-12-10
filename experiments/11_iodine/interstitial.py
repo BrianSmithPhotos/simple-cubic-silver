@@ -1,9 +1,11 @@
-"""Can atoms left at sc cube centres hold sc-Ag together at room temperature?
+"""Can atoms left in sc-Ag hold it together at room temperature?
 
-Usage: CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION [ELEMENT]
+Usage: CALC=mace uv run experiments/11_iodine/interstitial.py FRACTION [ELEMENT] [SITE]
 
-4 x 4 x 4 sc Ag (64 atoms) with ELEMENT (default I) in FRACTION of the 64 cube
-centres, at random; iodine at FRACTION 1 is CsCl-type AgI. First the best uniform
+4 x 4 x 4 sc Ag (64 atoms) with ELEMENT (default I) on FRACTION of the SITEs, at
+random. SITE centre (default): the 64 cube centres, 2.40 A from 8 Ag; iodine at
+FRACTION 1 is CsCl-type AgI. SITE face: the 192 face centres, 1.96 A from 4 Ag,
+about an Ag-O bond length. First the best uniform
 lattice constant with atoms on ideal sites (compare with the video's 0.276-0.279 nm),
 then 5 ps of 300 K MD with a free cell, as in experiment 08. Ag-Ag coordination
 stays 6 if sc survives.
@@ -34,13 +36,19 @@ REPORT = 250
 CUTOFF = (1 + 2**0.5) / 2
 
 
-def build(fraction: float, element: str = "I", seed: int = 1) -> Atoms:
-    """sc Ag block with element on a random fraction of the cube centres."""
+SITE_OFFSETS = {  # per Ag corner, in units of the lattice constant
+    "centre": [(0.5, 0.5, 0.5)],
+    "face": [(0.5, 0.5, 0), (0.5, 0, 0.5), (0, 0.5, 0.5)],
+}
+
+
+def build(fraction: float, element: str = "I", site: str = "centre", seed: int = 1) -> Atoms:
+    """sc Ag block with element on a random fraction of the given sites."""
     ag = bulk("Ag", "sc", a=A_SC) * ((REPEAT,) * 3)
-    centres = ag.positions + A_SC / 2  # each cube's centre, one per Ag corner
-    n = round(fraction * len(ag))
-    pick = np.random.default_rng(seed).choice(len(ag), n, replace=False)
-    return ag + Atoms(f"{element}{n}", positions=centres[pick])
+    sites = np.concatenate([ag.positions + np.array(o) * A_SC for o in SITE_OFFSETS[site]])
+    n = round(fraction * len(sites))
+    pick = np.random.default_rng(seed).choice(len(sites), n, replace=False)
+    return ag + Atoms(f"{element}{n}", positions=sites[pick])
 
 
 def best_scale(atoms: Atoms) -> float:
@@ -66,18 +74,19 @@ def ag_coordination(atoms: Atoms, cutoff: float) -> float:
 def main():
     fraction = float(sys.argv[1])
     element = sys.argv[2] if len(sys.argv) > 2 else "I"
-    atoms = build(fraction, element)
+    site = sys.argv[3] if len(sys.argv) > 3 else "centre"
+    atoms = build(fraction, element, site)
     atoms.calc = make_calc()
     a0 = A_SC * best_scale(atoms)
     cutoff = CUTOFF * a0
-    print(f"{element} fraction {fraction}: {atoms.get_chemical_formula()}, "
+    print(f"{element} {site} fraction {fraction}: {atoms.get_chemical_formula()}, "
           f"best a = {a0:.3f} A (video 2.76-2.79), Ag CN {ag_coordination(atoms, cutoff):.2f}")
 
     thermalize_momenta(atoms, temperature_K=TEMPERATURE, rng=np.random.default_rng(1))
     Stationary(atoms)
     dyn = MTKNPT(atoms, timestep=2 * fs, temperature_K=TEMPERATURE, pressure_au=0.0,
                  tdamp=100 * fs, pdamp=1000 * fs, loginterval=10,
-                 trajectory=str(results_dir(__file__) / f"{element}_{fraction:.3f}.traj"))
+                 trajectory=str(results_dir(__file__) / f"{element}_{site}_{fraction:.3f}.traj"))
 
     def report():
         par = atoms.cell.cellpar()
