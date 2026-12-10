@@ -27,6 +27,8 @@ Run everything from the repo root with `uv run experiments/...`.
 | [07](experiments/07_trigonal_shear) | Is the 2 deg distortion a shear of sc-Ag? | The angle fits; sc is unstable to it; free sc collapses another way |
 | [08](experiments/08_heated_md) | How does sc-Ag collapse at 300 K, free or on AgI? | In ~1-2 ps, by shuffles; AgI contact barely slows it |
 | [09](experiments/09_phonons) | Which motions make sc-Ag unstable? | Short-wave shuffles (0.08 ps), far stronger than the long-wave shear |
+| [10](experiments/10_strain) | Can strain stabilise sc-Ag? | No: compression worsens it; +15% tension would be needed |
+| [11](experiments/11_iodine) | Can iodine in the cube centres hold it? | Only at >=1/2 filling, which makes the lattice 30% too big |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -39,12 +41,13 @@ fcc and beta-AgI look-alikes (05, 06). It is ~2 deg off square: a uniform, slowl
 shear that sc-Ag in our model does not show: at 300 K it collapses within picoseconds,
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
-not an instability. What stabilises it is the open question.
+not an instability. What stabilises it is the open question: not strain (10), not iodine
+in the cube centres (11).
 
 ## Next steps
 
-1. What could lift the M-point shuffle by >8 meV? Test candidates in MACE: residual iodine
-   in the Ag, an iodine-covered surface, compressive strain.
+1. What could lift the M-point shuffle by >8 meV? Not strain (10) or interstitial iodine (11).
+   Next: DFT (DFTK) of beam charging / hot electrons on the M shuffle (2-atom cell).
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature.
 3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
 4. Identify the remaining video spots (0.3388 and 0.3852 nm) and the separate 0.2669 nm spot.
