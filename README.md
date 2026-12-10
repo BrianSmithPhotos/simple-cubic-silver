@@ -1,24 +1,28 @@
 # simple-cubic-silver
 
-Playground for asking why silver prefers fcc, and whether simple-cubic Ag can survive.
+Can simple-cubic (sc) silver exist, even briefly? Sakakibara et al. (Nano Lett. 2026,
+doi 10.1021/acs.nanolett.6c03635) report sc-Ag forming in a TEM as the electron beam
+breaks down gamma-AgI. This repo tests that claim with cheap simulations.
 
-    uv run phases.py                    # relaxed fcc / bcc / sc Ag energies
-    uv run stability.py                 # shake sc Ag, watch it collapse
-    CALC=mace uv run agi.py             # gamma-AgI lattice constant
-    CALC=mace uv run interface.py       # sc Ag film: AgI sandwich vs vacuum control
-    uv run visualize.py X.traj X.html   # animate any run in a browser
+## Layout
 
-`CALC=emt` (default) is fast and rough and knows only metals. `CALC=mace` uses
-the MACE-MPA-0 machine-learned potential (downloads ~ once, cached in ~/.cache/mace).
+    experiments/NN_name/   one question each: scripts + README (question, how to run, findings)
+    src/silver/            shared code: calculator choice, paths, 3D viewer
+    julia/                 Julia environment for the DFT runs (DFTK.jl)
+    results/               generated output, gitignored, one folder per experiment
+    references/            paper's Supporting Information, gitignored, download it yourself
 
-## Julia (DFT from first principles)
+Run everything from the repo root with `uv run experiments/...`.
 
-    cd julia && julia --project=. -t auto phases.jl   # fcc vs sc Ag with DFTK.jl (PBE)
+## Experiments
 
-First run precompiles DFTK (~6 min) and downloads PseudoDojo pseudopotentials.
-`QUICK=1` runs one cheap calculation as a smoke test.
+| # | Question | Finding |
+|---|---|---|
+| [01](experiments/01_bulk_phases) | How much less stable is sc-Ag than fcc? | +0.33 eV/atom (MACE, DFT and the paper agree) |
+| [02](experiments/02_sc_stability) | Does sc-Ag survive a small shake? | No, it collapses towards close packing |
+| [03](experiments/03_agi_interface) | Does contact with gamma-AgI hold sc-Ag in place? | Not in a simple (001) sandwich |
+| [04](experiments/04_hrtem_simulation) | What would sc-Ag and fcc-Ag look like in HRTEM? | sc: 0.275 nm square; fcc [001]: 0.204 nm |
+| [05](experiments/05_video_analysis) | Do the paper's videos show the sc spacings? | A 0.28 nm square lattice, yes; 0.20 nm unresolved |
 
-## References
-
-`references/` (gitignored, download it yourself) holds the Supporting Information of Sakakibara et al., Nano Lett. 2026,
-doi 10.1021/acs.nanolett.6c03635.
+`CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
+MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).

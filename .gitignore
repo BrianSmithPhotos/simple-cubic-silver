@@ -9,10 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-# generated
-*.traj
-*.xyz
-*.html
+# generated output, recreated by the experiments
+results/
 .DS_Store
 
 # ACS Supporting Information: copyrighted, download via doi 10.1021/acs.nanolett.6c03635

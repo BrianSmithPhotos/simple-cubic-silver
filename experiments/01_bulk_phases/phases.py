@@ -3,29 +3,17 @@
 For each lattice (fcc, bcc, simple cubic) we let the lattice constant relax,
 then report energy per atom relative to fcc. EMT (effective medium theory) is
 a fast empirical potential that ASE ships with Ag parameters; it is crude but
-good enough to show trends. Swap `make_calc` for a better model later.
+good enough to show trends; CALC=mace swaps in MACE-MPA-0.
 """
 
-import os
-
 from ase.build import bulk
-from ase.calculators.emt import EMT
 from ase.filters import FrechetCellFilter
 from ase.optimize import BFGS
 
+from silver.calculators import make_calc
+
 # Starting guesses only; the relaxation finds the real minimum.
 STRUCTURES = {"fcc": 4.09, "bcc": 3.25, "sc": 2.70}
-
-
-def make_calc():
-    """CALC=emt (default) or CALC=mace. MACE-MPA-0 is a machine-learned
-    potential fitted to ~12M DFT (PBE) calculations across the periodic table,
-    so unlike EMT it knows about iodine. float64 keeps relaxations smooth."""
-    if os.environ.get("CALC", "emt") == "mace":
-        from mace.calculators import mace_mp  # slow import; only when needed
-
-        return mace_mp(model="medium-mpa-0", device="cpu", default_dtype="float64")
-    return EMT()
 
 
 def relaxed(structure: str, a0: float):

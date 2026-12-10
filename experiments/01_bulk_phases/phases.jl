@@ -3,7 +3,7 @@
 # Same question as ../phases.py, but solving for the electrons directly
 # instead of using a fitted potential. Compare the result to MACE (+0.33 eV/atom).
 #
-# Run:  julia --project=. -t auto phases.jl          (QUICK=1 for a smoke test)
+# Run from the repo root:  julia --project=julia -t auto experiments/01_bulk_phases/phases.jl   (QUICK=1 for a smoke test)
 
 using DFTK
 using PseudoPotentialData

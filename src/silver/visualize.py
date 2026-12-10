@@ -1,6 +1,6 @@
 """Turn an ASE trajectory into a standalone HTML animation (3Dmol.js).
 
-Usage: uv run visualize.py sc_relaxed.traj collapse.html
+Usage: uv run python -m silver.visualize results/02_sc_stability/sc_relaxed.traj results/02_sc_stability/collapse.html
 Open the HTML in any browser (Mac or iPad); drag to rotate, scroll to zoom.
 """
 

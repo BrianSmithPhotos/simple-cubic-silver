@@ -4,7 +4,16 @@ version = "0.1.0"
 description = "Playground for comparing crystal structures of silver"
 requires-python = ">=3.12"
 dependencies = [
+    "abtem>=1.0.12",
     "ase>=3.30.0",
     "mace-torch>=0.3.17",
     "matplotlib>=3.11.2",
 ]
+
+# Installs src/silver into the venv (editable), so `import silver` works anywhere.
+[build-system]
+requires = ["uv_build>=0.9"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "silver"

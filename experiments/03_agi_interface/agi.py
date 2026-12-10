@@ -8,7 +8,7 @@ from ase.build import bulk
 from ase.filters import FrechetCellFilter
 from ase.optimize import BFGS
 
-from phases import make_calc
+from silver.calculators import make_calc
 
 A_EXPT = 6.4995  # A, room temperature
 

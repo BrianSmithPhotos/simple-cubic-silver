@@ -20,7 +20,8 @@ from ase.io import write
 from ase.neighborlist import neighbor_list
 from ase.optimize import FIRE
 
-from phases import make_calc
+from silver.calculators import make_calc
+from silver.paths import results_dir
 
 MAX_STEPS = 3000
 
@@ -102,10 +103,10 @@ def relax(atoms: Atoms, is_film: np.ndarray, name: str, relax_height: bool):
     atoms.calc = make_calc()
     cn0 = film_cn(atoms, is_film)
     target = FrechetCellFilter(atoms, mask=[0, 0, 1, 0, 0, 0]) if relax_height else atoms
-    opt = FIRE(target, logfile=None, trajectory=f"{name}.traj")
+    opt = FIRE(target, logfile=None, trajectory=results_dir(__file__) / f"{name}.traj")
     opt.run(fmax=0.02, steps=MAX_STEPS)
     print(f"{name:9} CN {cn0:.2f} -> {film_cn(atoms, is_film):.2f}  ({opt.nsteps} steps)", flush=True)
-    write(f"{name}_final.xyz", atoms)
+    write(results_dir(__file__) / f"{name}_final.xyz", atoms)
 
 
 def main():
