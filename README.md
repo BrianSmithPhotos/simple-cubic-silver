@@ -7,7 +7,7 @@ breaks down gamma-AgI. This repo tests that claim with cheap simulations.
 ## Layout
 
     experiments/NN_name/   one question each: scripts + README (question, how to run, findings)
-    src/silver/            shared code: calculator choice, paths, 3D viewer
+    src/silver/            shared code: calculator choice, paths, HRTEM simulation, 3D viewer
     julia/                 Julia environment for the DFT runs (DFTK.jl)
     results/               generated output, gitignored, one folder per experiment
     references/            paper's Supporting Information, gitignored, download it yourself
@@ -19,11 +19,28 @@ Run everything from the repo root with `uv run experiments/...`.
 | # | Question | Finding |
 |---|---|---|
 | [01](experiments/01_bulk_phases) | How much less stable is sc-Ag than fcc? | +0.33 eV/atom (MACE, DFT and the paper agree) |
-| [02](experiments/02_sc_stability) | Does sc-Ag survive a small shake? | No, it collapses towards close packing |
+| [02](experiments/02_sc_stability) | Does sc-Ag survive a small shake? | No, it collapses to close packing (coordination 6 -> 12) |
 | [03](experiments/03_agi_interface) | Does contact with gamma-AgI hold sc-Ag in place? | Not in a simple (001) sandwich |
 | [04](experiments/04_hrtem_simulation) | What would sc-Ag and fcc-Ag look like in HRTEM? | sc: 0.275 nm square; fcc [001]: 0.204 nm |
 | [05](experiments/05_video_analysis) | Do the paper's videos show the sc spacings? | Spacing matches sc, not fcc or beta-AgI; lattice ~2 deg off square, not drift |
 | [06](experiments/06_fcc_impostor) | Can fcc Ag fake the sc pattern? | Yes, via odd layers or steps, but 5% larger (0.289 nm) |
+| [07](experiments/07_trigonal_shear) | Is the 2 deg distortion a shear of sc-Ag? | The angle fits; sc is unstable to it; free sc collapses another way |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
+
+## Where it stands
+
+Bulk sc-Ag is unstable (01, 02, 07), and simple AgI contact did not stabilise it (03).
+But the paper's own video shows a lattice whose spacing matches sc-Ag and rules out the
+fcc and beta-AgI look-alikes (05, 06). It is ~2 deg off square: a uniform, slowly growing
+shear that free sc-Ag in our model does not show (07).
+
+## Next steps
+
+1. Heated MD (MACE, room temperature) of sc-Ag free and on gamma-AgI: which collapse
+   route does temperature favour, and does AgI contact force a uniform shear?
+2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature.
+3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
+4. Identify the remaining video spots (0.3388 and 0.3852 nm) and the separate 0.2669 nm spot.
+5. Repeat the video analysis on Video S3 (110 K), a separate recording.
