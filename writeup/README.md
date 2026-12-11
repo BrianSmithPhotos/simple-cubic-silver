@@ -8,11 +8,11 @@ Numbers in brackets are experiment folders. Figures are made by
 ## In one paragraph
 
 The videos do show a square lattice with the sc-Ag spacing (0.276-0.279 nm), and no
-known Ag, Ag<sub>2</sub>O or AgI phase makes that pattern. But sc silver, on its own or with every
-helper we tried, falls apart in about a picosecond at room temperature. In the videos
-the same lattice lasts a minute or more and its boundaries creep at ~0.1 nm/s. Those
-two facts differ by about 10<sup>14</sup> in time. Something we have not modelled is holding
-the lattice up.
+known Ag, Ag<sub>2</sub>O, AgO or AgI phase makes that pattern. But sc silver, on its own or
+with every helper we tried, falls apart in about a picosecond at room temperature, and
+as a thin film even at 0 K. In the videos the same lattice lasts a minute or more and its
+boundaries creep at ~0.1 nm/s. Those two facts differ by about 10<sup>14</sup> in time.
+Something we have not modelled is holding the lattice up.
 
 ![Lifetimes, simulation against video](figures/timescales.png)
 
@@ -22,8 +22,12 @@ the lattice up.
   apart: sc-Ag (a = 0.277 nm) seen down a cube axis, sheared ~2 deg (05, 07).
 - fcc Ag has no reflection in this range. Faulted or stepped fcc can fake a square
   pattern, but 5% too large (0.289 nm) (06).
-- A search of Ag (fcc, hcp), Ag<sub>2</sub>O and the alpha, beta and gamma forms of AgI finds no
-  other pair at that spacing and angle. The closest, beta-AgI, is 0.273 nm at 86.7 deg (13).
+- A search of Ag (fcc, hcp), Ag<sub>2</sub>O, AgO and the alpha, beta and gamma forms of AgI finds
+  no other pair at that spacing and angle. The closest, beta-AgI, is 0.273 nm at 86.7 deg;
+  AgO has the spacings but no pair nearer square than 80 deg (13).
+- It is not a moire of Ag on AgI. A square 0.275 nm moire needs fourth-order spots finer
+  than the camera resolves, and in the S2 sc domain the pair is 25 times stronger than any
+  other spot (14).
 
 ## 2. sc silver is unstable, fast
 
@@ -90,18 +94,16 @@ The lattice in the videos is locally stable, and is lost to slow chemistry at it
 Pure sc silver cannot do that, so the lattice is probably not pure silver, or is held by
 something these models leave out. Untested ideas:
 
-- Another Ag-O phase not in the search: Ag<sub>3</sub>O<sub>4</sub>, Ag<sub>2</sub>O<sub>3</sub> (13 rules out AgO).
-- A stabiliser outside these models: amorphous carbon contamination (19 tried only graphene), or a beam-driven
-  steady state that keeps rebuilding the lattice faster than it collapses.
-
-Ruled out since: a moire of Ag on AgI. A square 0.275 nm moire needs fourth-order Ag and AgI
-spots, finer than the camera resolves, and the averaged S2 spectrum of the sc domain has its
-0.274/0.278 nm pair 25 times stronger than any other spot, so it is a real lattice image.
+- A rarer oxide: Ag<sub>3</sub>O<sub>4</sub> or Ag<sub>2</sub>O<sub>3</sub>.
+- Amorphous carbon contamination (19 tried only graphene).
+- A beam-driven steady state that rebuilds the lattice faster than it collapses.
+- The paper's methods (not yet read) may say what else is on the grid.
 
 ## Limits
 
 - Most work uses MACE-MPA-0, a machine-learned potential. DFT (DFTK) checked the key
   number, the M instability, and agreed to 0.02 meV (12).
 - Cells are small (64 to ~510 atoms) and runs are short (picoseconds). Fillers were placed
-  at random, one arrangement each.
+  at random, one arrangement each. Later screens (18, 19) relax at 0 K only: a looser
+  force tolerance than 0.01 eV/A can leave sc looking stable.
 - Video analysis uses the compressed SI videos. Spacings are good to about 1%.

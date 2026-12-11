@@ -33,7 +33,7 @@ A plain-language summary with figures is in [writeup/](writeup).
 | [10](experiments/10_strain) | Can strain stabilise sc-Ag? | No: compression worsens it; +15% tension would be needed |
 | [11](experiments/11_iodine) | Can I, O or C in the cube centres or faces hold it? | Only at high filling, which swells and distorts the lattice |
 | [12](experiments/12_electrons) | Can beam charging or hot electrons hold it? (DFT) | No; DFT matches MACE's instability to 0.02 meV |
-| [13](experiments/13_lookalikes) | Could another known phase make the square pattern? | No: none of Ag, Ag<sub>2</sub>O or AgI gives the 0.276-0.279 nm pair |
+| [13](experiments/13_lookalikes) | Could another known phase make the square pattern? | No: none of Ag, Ag<sub>2</sub>O, AgO or AgI gives the 0.276-0.279 nm pair |
 | [14](experiments/14_boundary) | How do sc regions grow and vanish in the videos? | Boundaries crawl at ~0.1 nm/s: it is locally stable, lost to slow chemistry |
 | [15](experiments/15_cap) | Does an fcc particle hold an sc cap, as in Video S1? | No: the cap collapses in 0.2-0.4 ps, same as a free island |
 | [16](experiments/16_surface_iodine) | Does an iodine layer on its faces hold a thin sc film? | No: films collapse in 0.2-0.4 ps with or without it |
@@ -46,25 +46,18 @@ MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
 
 ## Where it stands
 
-Bulk sc-Ag is unstable (01, 02, 07), and simple AgI contact did not stabilise it (03).
-But the paper's own video shows a lattice whose spacing matches sc-Ag and rules out the
-fcc and beta-AgI look-alikes (05, 06). It is ~2 deg off square: a uniform, slowly growing
-shear that sc-Ag in our model does not show: at 300 K it collapses within picoseconds,
-free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
-video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
-not an instability. What stabilises it is the open question: not strain (10), not I, O or C
-in the cube centres or faces (11), not iodine on its surfaces (16), not iodine loss from gamma-AgI (17), not a gamma-AgI substrate (18), not OH, water or carbon (19), not beam charging or hot electrons (12, DFT), and no known
-Ag, Ag<sub>2</sub>O, AgO or AgI phase fakes the pattern (13), and an fcc substrate does not hold an sc cap (15). In the videos its boundaries crawl at
-~0.1 nm/s (14): it is locally stable and lost to slow chemistry, not to an instability.
+The videos show a real square lattice with the sc-Ag spacing, ~2 deg off square (05, 07).
+No Ag, Ag<sub>2</sub>O, AgO or AgI phase makes it (06, 13), and it is not a moire (14).
+But sc-Ag is unstable: its worst phonon grows in 0.08 ps (09, 12, DFT agrees), and every
+model collapses to close packing within picoseconds at 300 K (02, 08, 15, 16), most even
+at 0 K (18, 19). Nothing tried holds it: strain (10), I, O or C fillers (11), beam charging
+(12), iodine on its faces (16), iodine loss (17), a gamma-AgI substrate (18), OH, water or
+graphene (19), an fcc base (15). In the videos it lasts minutes and its boundaries crawl
+at ~0.1 nm/s (14): locally stable, lost to slow chemistry. Something not modelled holds it.
 
 ## Next steps
 
-1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), I, O or C at
-   cube centres or faces (11), iodine surface layers (16), iodine loss (17), an AgI substrate (18), OH, water and graphene (19), charging and hot electrons (12). Known Ag, Ag<sub>2</sub>O, AgO and AgI
-   phases cannot fake the pattern (13). Not a moire: the video sc spots are 25x stronger than any other. Open: other oxides (Ag<sub>3</sub>O<sub>4</sub>, Ag<sub>2</sub>O<sub>3</sub>), amorphous carbon, or a beam-driven steady state.
-2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
-   (12 already shows DFT and MACE agree on the M shuffle).
-3. Explain the 0.5-1% inequality of the video pair: interface strain on top of the shear?
-4. The 0.3388 and 0.3852 nm spots belong to the Ag<sub>2</sub>O-like product (14); pin down its
-   grains; the separate 0.2669 nm spot is still unexplained. Video S3 has no
-   resolvable lattice (14).
+1. The paper's methods (paywalled): sample preparation, grid, vacuum, dose history.
+2. Untested stabilisers: Ag<sub>3</sub>O<sub>4</sub> or Ag<sub>2</sub>O<sub>3</sub>, amorphous carbon, a beam-driven steady state.
+3. DFT (DFTK) along the trigonal shear near 90 deg, to check MACE there.
+4. The 0.5-1% inequality of the video pair, and the 0.2669 nm spot (14).
