@@ -38,6 +38,7 @@ A plain-language summary with figures is in [writeup/](writeup).
 | [15](experiments/15_cap) | Does an fcc particle hold an sc cap, as in Video S1? | No: the cap collapses in 0.2-0.4 ps, same as a free island |
 | [16](experiments/16_surface_iodine) | Does an iodine layer on its faces hold a thin sc film? | No: films collapse in 0.2-0.4 ps with or without it |
 | [17](experiments/17_depleted_agi) | Does gamma-AgI losing iodine pass through sc silver? | No: the silver close-packs at every stage, then shrinks to fcc |
+| [18](experiments/18_film_on_agi) | Does gamma-AgI underneath hold a thin sc film? | No: films close-pack even at 0 K, as in vacuum |
 
 `CALC=emt` (default) is fast and crude and knows only metals. `CALC=mace` uses the
 MACE-MPA-0 machine-learned potential (downloads once, cached in ~/.cache/mace).
@@ -51,14 +52,14 @@ shear that sc-Ag in our model does not show: at 300 K it collapses within picose
 free or on gamma-AgI (07, 08). Every unstable motion grows in picoseconds (09), so the
 video's slow drift looks like a stabilised lattice being bent by a slowly changing load,
 not an instability. What stabilises it is the open question: not strain (10), not I, O or C
-in the cube centres or faces (11), not iodine on its surfaces (16), not iodine loss from gamma-AgI (17), not beam charging or hot electrons (12, DFT), and no known
+in the cube centres or faces (11), not iodine on its surfaces (16), not iodine loss from gamma-AgI (17), not a gamma-AgI substrate (18), not beam charging or hot electrons (12, DFT), and no known
 Ag, Ag<sub>2</sub>O or AgI phase fakes the pattern (13), and an fcc substrate does not hold an sc cap (15). In the videos its boundaries crawl at
 ~0.1 nm/s (14): it is locally stable and lost to slow chemistry, not to an instability.
 
 ## Next steps
 
 1. What could lift the M-point shuffle by >8 meV? Ruled out: strain (10), I, O or C at
-   cube centres or faces (11), iodine surface layers (16), iodine loss (17), charging and hot electrons (12). Known Ag, Ag<sub>2</sub>O and AgI
+   cube centres or faces (11), iodine surface layers (16), iodine loss (17), an AgI substrate (18), charging and hot electrons (12). Known Ag, Ag<sub>2</sub>O and AgI
    phases cannot fake the pattern (13). Not a moire: the video sc spots are 25x stronger than any other. Open: AgO, or a real stabiliser not yet tried.
 2. DFT (Julia, DFTK) of the trigonal path near 90 deg, to check MACE's curvature
    (12 already shows DFT and MACE agree on the M shuffle).

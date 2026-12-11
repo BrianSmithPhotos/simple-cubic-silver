@@ -1,6 +1,6 @@
 # Simple-cubic silver: what the simulations and the videos say
 
-A summary of experiments 01-17 in this repo, which test the report of simple-cubic (sc)
+A summary of experiments 01-18 in this repo, which test the report of simple-cubic (sc)
 silver by Sakakibara et al. (Nano Lett. 2026, doi 10.1021/acs.nanolett.6c03635).
 Numbers in brackets are experiment folders. Figures are made by
 `uv run writeup/figures.py` from the experiments' logs.
@@ -54,6 +54,7 @@ surface atoms have fewer neighbours. AgI contact barely changes the curve.*
 | O or C on cube faces (11) | same; and even 3 O in 64 Ag is past the video spacing |
 | Iodine layer on both faces of a thin sc film (16) | collapses in 0.2-0.4 ps, as without it |
 | gamma-AgI with 25-100% of its iodine removed (17) | silver close-packs at every stage, ends fcc |
+| sc film on gamma-AgI(100), whole or half its iodine gone (18) | close-packs even at 0 K, as in vacuum |
 | Beam charging, hot electrons, DFT (12) | the M shuffle stays unstable |
 | An fcc particle under an sc cap, as in S1 (15) | cap collapses in 0.2-0.4 ps, no slower than a free island |
 
