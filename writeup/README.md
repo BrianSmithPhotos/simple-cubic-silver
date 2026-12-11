@@ -1,6 +1,6 @@
 # Simple-cubic silver: what the simulations and the videos say
 
-A summary of experiments 01-16 in this repo, which test the report of simple-cubic (sc)
+A summary of experiments 01-17 in this repo, which test the report of simple-cubic (sc)
 silver by Sakakibara et al. (Nano Lett. 2026, doi 10.1021/acs.nanolett.6c03635).
 Numbers in brackets are experiment folders. Figures are made by
 `uv run writeup/figures.py` from the experiments' logs.
@@ -53,6 +53,7 @@ surface atoms have fewer neighbours. AgI contact barely changes the curve.*
 | I, O or C at cube centres (11) | low filling collapses; high filling holds only as a swollen, skewed compound |
 | O or C on cube faces (11) | same; and even 3 O in 64 Ag is past the video spacing |
 | Iodine layer on both faces of a thin sc film (16) | collapses in 0.2-0.4 ps, as without it |
+| gamma-AgI with 25-100% of its iodine removed (17) | silver close-packs at every stage, ends fcc |
 | Beam charging, hot electrons, DFT (12) | the M shuffle stays unstable |
 | An fcc particle under an sc cap, as in S1 (15) | cap collapses in 0.2-0.4 ps, no slower than a free island |
 
@@ -88,9 +89,12 @@ Pure sc silver cannot do that, so the lattice is probably not pure silver, or is
 something these models leave out. Untested ideas:
 
 - AgO, or another Ag-O phase not in the search (13).
-- A moire of an Ag film on AgI, which could make a square pattern with the right spacing.
 - A stabiliser outside these models: carbon contamination layers, or a beam-driven
   steady state that keeps rebuilding the lattice faster than it collapses.
+
+Ruled out since: a moire of Ag on AgI. A square 0.275 nm moire needs fourth-order Ag and AgI
+spots, finer than the camera resolves, and the averaged S2 spectrum of the sc domain has its
+0.274/0.278 nm pair 25 times stronger than any other spot, so it is a real lattice image.
 
 ## Limits
 

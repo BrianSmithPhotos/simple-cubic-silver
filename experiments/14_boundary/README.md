@@ -39,3 +39,9 @@ Maps go to `results/14_boundary/`. Video times below are video seconds; real tim
 
 Limits: maps are only as sharp as the window (~5 nm) and the 5 s block; drift within
 a block blurs them; the 0.236 band cannot tell fcc Ag from Ag<sub>2</sub>O by spacing alone.
+
+**Not a moire** (`spectrum.py S2 130 140 96`): the averaged spectrum of the S2 sc domain
+(8.6 nm crop) has the 0.274/0.278 nm pair at 88 deg with strengths 1915 and 448 (times the
+median); the next spot, 0.330 nm (near gamma-AgI (200), 0.325), is 75. A moire is weaker
+than its parent lattices, and a square 0.275 nm moire of Ag on AgI needs fourth-order spots
+(0.10, 0.16 nm) the camera cannot resolve. So the sc pattern is a real lattice image.
