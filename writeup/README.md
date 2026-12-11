@@ -1,6 +1,6 @@
 # Simple-cubic silver: what the simulations and the videos say
 
-A summary of experiments 01-18 in this repo, which test the report of simple-cubic (sc)
+A summary of experiments 01-19 in this repo, which test the report of simple-cubic (sc)
 silver by Sakakibara et al. (Nano Lett. 2026, doi 10.1021/acs.nanolett.6c03635).
 Numbers in brackets are experiment folders. Figures are made by
 `uv run writeup/figures.py` from the experiments' logs.
@@ -55,6 +55,7 @@ surface atoms have fewer neighbours. AgI contact barely changes the curve.*
 | Iodine layer on both faces of a thin sc film (16) | collapses in 0.2-0.4 ps, as without it |
 | gamma-AgI with 25-100% of its iodine removed (17) | silver close-packs at every stage, ends fcc |
 | sc film on gamma-AgI(100), whole or half its iodine gone (18) | close-packs even at 0 K, as in vacuum |
+| OH, water or graphene on a thin sc film (19) | close-packs even at 0 K |
 | Beam charging, hot electrons, DFT (12) | the M shuffle stays unstable |
 | An fcc particle under an sc cap, as in S1 (15) | cap collapses in 0.2-0.4 ps, no slower than a free island |
 
@@ -89,8 +90,8 @@ The lattice in the videos is locally stable, and is lost to slow chemistry at it
 Pure sc silver cannot do that, so the lattice is probably not pure silver, or is held by
 something these models leave out. Untested ideas:
 
-- AgO, or another Ag-O phase not in the search (13).
-- A stabiliser outside these models: carbon contamination layers, or a beam-driven
+- Another Ag-O phase not in the search: Ag<sub>3</sub>O<sub>4</sub>, Ag<sub>2</sub>O<sub>3</sub> (13 rules out AgO).
+- A stabiliser outside these models: amorphous carbon contamination (19 tried only graphene), or a beam-driven
   steady state that keeps rebuilding the lattice faster than it collapses.
 
 Ruled out since: a moire of Ag on AgI. A square 0.275 nm moire needs fourth-order Ag and AgI

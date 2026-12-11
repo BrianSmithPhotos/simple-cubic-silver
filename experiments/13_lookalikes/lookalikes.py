@@ -35,6 +35,10 @@ def phases() -> dict[str, Atoms]:
         "hcp Ag (2H)": bulk("Ag", "hcp", a=2.889, c=4.718),
         "Ag2O (Cu2O type)": crystal(["O", "Ag"], [(0, 0, 0), (0.25, 0.25, 0.25)],
                                     spacegroup=224, setting=1, cellpar=[4.736] * 3 + [90] * 3),
+        # AgO: Ag(I) 2a, Ag(III) 2d, cell from McMillan; O fitted with MACE in this cell
+        # (Ag-O 2.14 and 2.07/2.09 A vs measured 2.16-2.18 and 2.02-2.03).
+        "AgO (P2_1/c)": crystal(["Ag", "Ag", "O"], [(0, 0, 0), (0.5, 0, 0.5), (0.282, 0.357, 0.225)],
+                                spacegroup=14, cellpar=[5.85, 3.48, 5.50, 90, 107.5, 90]),
         "alpha-AgI (I bcc)": bulk("I", "bcc", a=5.07, cubic=True),
         "beta-AgI (wurtzite)": crystal(["Ag", "I"], [(1/3, 2/3, 0), (1/3, 2/3, 0.375)],
                                        spacegroup=186, cellpar=[4.592, 4.592, 7.510, 90, 90, 120]),
